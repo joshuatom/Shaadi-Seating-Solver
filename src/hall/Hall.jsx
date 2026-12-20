@@ -1,11 +1,18 @@
 import { Canvas } from "@react-three/fiber";
 import { PointerLockControls } from "@react-three/drei";
-import Room from "./Room.jsx";
+import WinterCampsite from "./WinterCampsite.jsx";
 import Table from "./Table.jsx";
 import GuestFigure from "./GuestFigure.jsx";
 import FeudLine from "./FeudLine.jsx";
 import Rig from "./Rig.jsx";
 import { familyColor, crowdPosition } from "./layout.js";
+
+// Campfires sit between the two table rows and behind the warmest table.
+const FIRES = [
+  { x: -3, z: 0.5 },
+  { x: 3, z: 0.5 },
+  { x: 0, z: -8 },
+];
 
 export default function Hall({
   hall,
@@ -42,12 +49,12 @@ export default function Hall({
       dpr={[1, 1.75]}
       onPointerMissed={mode === "top" ? () => onSelect(null) : undefined}
     >
-      <color attach="background" args={["#120a22"]} />
-      <ambientLight intensity={0.9} color="#ffe9d0" />
-      <hemisphereLight args={["#ffd9a8", "#3a2418", 0.5]} />
-      <directionalLight position={[5, 10, 5]} intensity={0.5} />
+      {/* sky, fog, stars, snow, pines, campfires and their lights */}
+      <WinterCampsite fires={FIRES} />
 
-      <Room hall={hall} />
+      {/* soft warm fill so guests and labels stay readable at night */}
+      <hemisphereLight args={["#ffd9a8", "#3a4a63", 0.45]} />
+
       {tables.map((t) => (
         <Table key={t.id} table={t} wheelchairSeats={wheelSeats[t.id] || []} />
       ))}
